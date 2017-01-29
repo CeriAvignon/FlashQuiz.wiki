@@ -2,6 +2,6 @@
 
 ## Documents du groupe Traitement des Votes et Statistiques (TVS)
 
-1. [Liste des classes](https://github.com/CeriAvignon/FlashQuiz/wiki/[TVS]-Liste-classes)
-2. [Architecture Session(s)](https://github.com/CeriAvignon/FlashQuiz/wiki/[TVS]-Architecture-sessions)
+1. [Liste des classes](https://github.com/CeriAvignon/FlashQuiz/wiki/[TVS]-Liste-des-classes)
+2. [Architecture Session(s)](https://github.com/CeriAvignon/FlashQuiz/wiki/%5BTVS%5D-Architecture-sessions)
 3. [Déroulement d'une session de vote](https://github.com/CeriAvignon/FlashQuiz/wiki/[TVS]-Déroulement-d'une-session-de-vote)
