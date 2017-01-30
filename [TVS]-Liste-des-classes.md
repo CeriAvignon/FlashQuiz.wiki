@@ -66,7 +66,7 @@ Visibilité | Type                        | Nom                | Explication
 -----------|-----------------------------|--------------------|-----------------------------------------------------------------
 privé      | int                         | id                 | l'identificateur dans la base de données
 privé      | String                      | statement          | l'énoncé de la question
-privé      | String type                 | type               | le type de la question
+privé      | String                      | type               | le type de la question
 privé      | vector\<[Answer](#answer)\> | answers            | la liste de réponses possibles et/ou correctes
 privé      | int                         | allocatedTime      | le temps maximal alloué en secondes pour répondre à la question
 
