@@ -9,4 +9,4 @@
 
 ## Documents du groupe Edition de Listes (EL)
 
-1. [Récapitulatif des besoins EL] (https://github.com/CeriAvignon/FlashQuiz/wiki/Recapitulatif-Besoins-EL)
+1. [Récapitulatif des besoins EL] (https://github.com/CeriAvignon/FlashQuiz/wiki/%5BEL%5D%C2%A0Recapitulatif-Besoins-EL)
