@@ -5,20 +5,16 @@
 
 ```cpp
 src
-├─── client
-│    ├─── Client.java
-│    │
-│    ├─── controller
-│    │    ├─── Edit.java            // EL
-│    │    ├─── General.java         // Authentification, recherche session, stat utilisateur, sessions organisées
-│    │    ├─── MainController.java
-│    │    ├─── SessionMaster.java   // TVS
-│    │    └─── SessionVoter.java    // TVS
-│    │
-│    ├─── view-android              // IG
-│    │    └─── ...
-│    └─── view-desktop              // IG
-│         └─── ...
+├─── Client.java                    // Application PC
+├─── Android.java                   // Application Android
+│
+├─── controller
+│    ├─── Edit.java                 // EL
+│    ├─── General.java              // Authentification, recherche session, stat utilisateur, sessions organisées
+│    ├─── MainController.java
+│    ├─── SessionMaster.java        // TVS
+│    └─── SessionVoter.java         // TVS
+│
 │
 ├─── lib
 │    ├─── Ansi.java                 // Couleurs pour rendre les tests plus amusants :)
@@ -31,22 +27,27 @@ src
 │         ├─── Server.java
 │         └─── SocketStreams.java
 │
-└─── model                          // Commun à EL et TVS
-     ├─── Answer.java
-     ├─── List.java
-     ├─── Media.java
-     ├─── Question.java
-     ├─── SessionBase.java
-     ├─── Session.java
-     ├─── User.java
-     ├─── UserAnswer.java
-     │
-     ├─── AnswerTable.java          // RES-BDD
-     ├─── ListTable.java
-     ├─── QuestionTable.java
-     ├─── SessionTable.java
-     ├─── UserAnswerTable.java
-     ├─── UserTable.java
+├─── model                          // Commun à EL et TVS
+│    ├─── Answer.java
+│    ├─── List.java
+│    ├─── Media.java
+│    ├─── Question.java
+│    ├─── SessionBase.java
+│    ├─── Session.java
+│    ├─── User.java
+│    ├─── UserAnswer.java
+│    │
+│    ├─── AnswerTable.java          // RES-BDD
+│    ├─── ListTable.java
+│    ├─── QuestionTable.java
+│    ├─── SessionTable.java
+│    ├─── UserAnswerTable.java
+│    ├─── UserTable.java
+│    └─── ...
+│
+├─── view-android                   // IG
+│    └─── ...
+└─── view-desktop                   // IG
      └─── ...
 ```
 
