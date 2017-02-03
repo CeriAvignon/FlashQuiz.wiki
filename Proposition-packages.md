@@ -5,29 +5,29 @@
 
 ```cpp
 src
-├─── Client.java                    // Application PC
-├─── Android.java                   // Application Android
+├─── Client.java                 // Application PC
+├─── Android.java                // Application Android
 │
 ├─── controller
-│    ├─── Edit.java                 // EL
-│    ├─── General.java              // Authentification, recherche session, stat utilisateur, sessions organisées
+│    ├─── Edit.java              // EL
+│    ├─── General.java           // Authentification, recherche session, stat utilisateur, sessions organisées
 │    ├─── MainController.java
-│    ├─── SessionMaster.java        // TVS
-│    └─── SessionVoter.java         // TVS
+│    ├─── SessionMaster.java     // TVS
+│    └─── SessionVoter.java      // TVS
 │
 │
 ├─── lib
-│    ├─── Ansi.java                 // Couleurs pour rendre les tests plus amusants :)
+│    ├─── Ansi.java              // Couleurs pour rendre les tests plus amusants :)
 │    │
 │    └─── net
 │         ├─── ClientHandler.java
 │         ├─── Clients.java
-│         ├─── DB.java              // RES-BDD
+│         ├─── DB.java          // RES-BDD
 │         ├─── Request.java
 │         ├─── Server.java
 │         └─── SocketStreams.java
 │
-├─── model                          // Commun à EL et TVS
+├─── model                       // Commun à EL et TVS
 │    ├─── Answer.java
 │    ├─── List.java
 │    ├─── Media.java
@@ -37,7 +37,7 @@ src
 │    ├─── User.java
 │    ├─── UserAnswer.java
 │    │
-│    ├─── AnswerTable.java          // RES-BDD
+│    ├─── AnswerTable.java       // RES-BDD
 │    ├─── ListTable.java
 │    ├─── QuestionTable.java
 │    ├─── SessionTable.java
