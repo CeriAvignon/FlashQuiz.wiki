@@ -1,5 +1,7 @@
 # Welcome to the FlashQuiz wiki!
 
+[Proposition architecture application + tâches restantes](wiki/Proposition-packages)
+
 ## Documents du groupe Traitement des Votes et Statistiques (TVS)
 
 1. [Liste des classes](wiki/[TVS]-Liste-des-classes)
