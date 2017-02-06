@@ -20,15 +20,19 @@ src
 │
 │
 ├─── lib
-│    ├─── Ansi.java                 // Couleurs pour rendre les tests plus amusants :)
+│    ├─── display
+│    │    ├─── Ansi.java            // Couleurs pour rendre les tests plus amusants :)
+│    │    └─── Console.java         // Fonctions d'affichage pour les tests
 │    │
-│    └─── net
+│    ├─── net
+│    │    ├─── Request.java
+│    │    └─── SocketStreams.java
+│    │
+│    └─── server
 │         ├─── ClientHandler.java
 │         ├─── Clients.java
 │         ├─── DB.java              // RES-BDD
-│         ├─── Request.java
-│         ├─── Server.java
-│         └─── SocketStreams.java
+│         └─── Server.java
 │
 ├─── model                          // Commun à EL et TVS
 │    ├─── Answer.java
