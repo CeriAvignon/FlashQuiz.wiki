@@ -25,8 +25,9 @@ src
 │    │    └─── Console.java         // Fonctions d'affichage pour les tests
 │    │
 │    ├─── net
+│    │    ├─── RemoteServerSocket.java
 │    │    ├─── Request.java
-│    │    └─── SocketStreams.java
+│    │    └─── SocketHandler.java
 │    │
 │    └─── server
 │         ├─── ClientHandler.java
@@ -57,7 +58,7 @@ src
      └─── desktop
 ```
 
-Ce qu'il reste à faire par groupe (a priori):
+### Ce qu'il reste à faire par groupe (a priori):
 
 __IG__
 - évidemment, les vues restantes
@@ -77,3 +78,34 @@ __RES-BDD__
 - les requêtes SQL qui vont avec les modèles
 - la connexion à une bdd externe
 - la connexion PC/Android
+
+
+### Exemple d'utilisation
+
+```
+Terminal 1                        | Terminal 2                        
+----------------------------------|-------------------------------------------
+$ make                            | $ make
+Bonjour!                          | Bonjour!
+----------------------------------|-------------------------------------------
+λ os                              | λ
+Demandé à démarrer un serveur sur |
+le port 9090...                   |
+Serveur démarré!                  |
+----------------------------------|-------------------------------------------
+#0 nouvelle connexion établie     | λ js
+                                  | Demandé à rejoindre le serveur sur 
+                                  | le port 9090...
+                                  | Reçu: Bienvenue #0!
+----------------------------------|-------------------------------------------
+λ                                 | λ capitalize Une chaîne de caractères
+                                  | Reçu: UNE CHAÎNE DE CARACTÈRES
+----------------------------------|-------------------------------------------
+λ send-to-all Un message          | Reçu: Un message
+----------------------------------|-------------------------------------------
+#0 connexion terminée             | λ q
+                                  | A la prochaine!
+----------------------------------|-------------------------------------------
+λ q                               | 
+A la prochaine!                   |
+```
