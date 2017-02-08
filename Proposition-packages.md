@@ -32,8 +32,8 @@ src
 │    └─── server
 │         ├─── ClientHandler.java
 │         ├─── Clients.java
-│         ├─── DB.java              // RES-BDD
-│         └─── Server.java
+│         ├─── DB.java              // RES-BDD : connexion bdd externe (peut-être à déplacer dans lib/net?)
+│         └─── Server.java          // RES-BDD : ouverture d'un serveur
 │
 ├─── model                          // Commun à EL et TVS
 │    ├─── Answer.java
@@ -75,7 +75,7 @@ __EL et/ou TVS__
 	- déroulement de session: SessionMaster et SessionVoter (SessionServer a été intégrée à SessionMaster) (__TVS__)
 
 __RES-BDD__
-- les requêtes SQL qui vont avec les modèles
+- les requêtes SQL qui vont avec les modèles (l'équivalent des fichiers 'trucTable' de web, cad si je me suis pas trompé vos fichiers ObjectHandler.java?)
 - la connexion à une bdd externe
 - la connexion PC/Android
 
