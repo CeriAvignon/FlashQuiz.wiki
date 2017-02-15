@@ -27,4 +27,5 @@ Si rien n'est trouvé, lance une erreur NoEntity.
 
 Session getSession(int id) {}  
 Récupère la session avec l'ID id.  
-Si rien n'est trouvé, lance une erreur NoEntity.  
+Si rien n'est trouvé, lance une erreur NoEntity. 
+
