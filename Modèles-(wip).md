@@ -56,7 +56,7 @@ Type                            | Nom                   | Description
 --------------------------------|-----------------------|------------------------------------------------
 Integer                         | id                    | [identificateur](#note-sur-les-identificateurs)
 String                          | name                  | le nom de la série
-User                            | creator               | le créateur de la série
+String                          | creator               | le nom du créateur de la série (pour l'instant)
 
 ### Fonctions
 
@@ -98,6 +98,7 @@ Vector\<[Question](#question)\> | questions             | les objets question as
 
 Retourne                        | Nom                      | Paramètres                      | Description
 --------------------------------|--------------------------|---------------------------------|------------
+                                | List                     | String name, String creatorName, Int[] questionsId | Constructeur 
 void                            | addQuestion              | [Question](#question)           |
 
 
@@ -176,6 +177,7 @@ Vector\<[Answer](#answer)\>           | answers            | la liste des répon
 
 Retourne                    | Nom              | Paramètres                  | Description
 ----------------------------|------------------|-----------------------------|---------------------------------------
+                            | Question         | ..., Int[] answersId        | Constructeur 
 void                        | addAnswer        | [Answer](#answer)           | Ajoute une nouvelle réponse
 
 ***
@@ -191,7 +193,7 @@ Type                  | Nom                   | Description
 ----------------------|-----------------------|-----------------------------------------
 Integer               | id                    | l'identificateur de la session
 String                | name                  | le nom de la session
-String                | nameCreator           | le nom du créateur de la session
+String                | creatorName           | le nom du créateur de la session
 String                | password              | le mdp pour accéder à la session de vote
 Date                  | startingDate          | date du début de la session
 Boolean               | isQuestionOrderRandom | indique si l'ordre des questions est aléatoire
