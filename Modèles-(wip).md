@@ -183,9 +183,9 @@ void                        | addAnswer        | [Answer](#answer)           | A
 ***
 
 
-# SessionBase
+# Session
 
-Cette classe regroupe les informations générales sur la session: son id, son nom, ainsi que son créateur (nom ou id d'utilisateur). Elle peut être instanciée.
+__Abstraite__. Cette classe regroupe les informations générales sur la session: son id, son nom, ainsi que son créateur (nom ou id d'utilisateur).
 
 ### Attributs
 
