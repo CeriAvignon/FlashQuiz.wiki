@@ -270,7 +270,7 @@ La tâche principale est de faire coïncider le code avec ce qui a été présen
 - [ ] Supprimer les accesseurs et les mutateurs de toutes les classes
 - [ ] [Answer](#answer) : Ajouter l'attribut id
 - [ ] [Question](#question) : Ajouter la fonction addAnswer()
-- [ ] [Question](#question) : Ajouter les classes QuestionVoter & QuestionMaster
+- [ ] <strike>[Question](#question) : Ajouter les classes QuestionVoter & QuestionMaster</strike>
 - [ ] [SessionBase](#sessionbase) : renommer currList en lists
 - [ ] [SessionBase](#sessionbase) : retirer l'attribut currQuestion
 - [ ] [SessionBase](#sessionbase) : déplacer l'attribut isQuestionOrderRandom de List dans SessionBase.
