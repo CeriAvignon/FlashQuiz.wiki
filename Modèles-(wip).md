@@ -133,7 +133,7 @@ __Abstraite__. Une question présente un énoncé et possède un type (parmi "Fr
 Type                                  | Nom                | Description
 --------------------------------------|--------------------|-----------------------------------------------------------------
 Integer                               | id                 | [identificateur](#note-sur-les-identificateurs)
-String                                | title              | le titre de la question
+Integer                               | type               | le type de la question
 String                                | statement          | l'énoncé de la question
 Integer                               | allocatedTime      | le temps maximal alloué pour répondre à la question, en secondes
 
