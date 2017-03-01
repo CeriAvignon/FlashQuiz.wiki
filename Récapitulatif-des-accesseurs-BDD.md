@@ -1,4 +1,5 @@
 SETTERS
+
 void sendQuestion(Question question) {}  
 Envoie une question seule à la BDD  
 Si l'ID de la question est 0 : insère en tant que nouvelle question;  
@@ -17,6 +18,7 @@ Sinon : met à jour la session avec l'ID correspondant.
 Itère sur les listes pour les faire passer une par une à sendList().  
 
 GETTERS  
+
 Question getQuestion(int id) {}  
 Récupère la question avec l'ID id.  
 Si rien n'est trouvé, lance une erreur NoEntity.  
