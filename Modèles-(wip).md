@@ -126,7 +126,7 @@ String            | name       | nom du document?
 
 # Question
 
-__Abstraite__. Une question présente un énoncé et possède un type (parmi "Free", "Radio", "Checkbox", "Number", "OrdoredList"). Elle contient également une liste de [réponses](#answer) possibles, c'est à dire qui peuvent être fausses ou non ; au moins l'une de ces réponses doit être juste. De plus, on peut définir le temps maximal alloué pour une question.
+__Abstraite__. Une question présente un énoncé et possède un type (parmi "Free", "Radio", "Checkbox", "Number", "OrderedList"). Elle contient également une liste de [réponses](#answer) possibles, c'est à dire qui peuvent être fausses ou non ; au moins l'une de ces réponses doit être juste. De plus, on peut définir le temps maximal alloué pour une question.
 
 ### Attributs
 
