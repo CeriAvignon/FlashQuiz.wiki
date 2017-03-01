@@ -5,9 +5,9 @@ Les classes de données utilisées dans l'application sont présentées ici, acc
 Classe                            | Description
 ----------------------------------|-----------------------------------------------------
 [Answer](#answer)                 | une réponse à une question
-[List](#list)                     | une liste des questions
+[ListBase](#list)                 | une liste des questions
 [Media](#media)                   | un média (image, vidéo) dans l'énoncé d'une question
-[Question](#question)             | une question
+[QuestionBase](#question)         | une question
 [SessionBase](#sessionbase)       | une session de vote (informations de base)
 [Session](#session-el)            | une session de vote
 [VoterAnswer](#voteranswer)       | une réponse à une question d'un votant __(TVS)__
@@ -28,7 +28,7 @@ Les identificateurs correspondent à ceux dans la base de données ou aux fichie
 
 Une réponse est définie par le créateur de la série de questions. Elle correspond soit à la bonne réponse à une question, soit à une ou plusieurs bonnes réponses proposées dans le cas d'une question à choix multiples.
 
-La classe __Answer__ est utilisée dans la classe [Question](#question), qui contient un vecteur de réponses (Vector\<Answer\>).
+La classe __Answer__ est utilisée dans la classe [Question](#question), qui contient une liste de réponses (List\<Answer\>).
 
 La classe __Answer__ ne doit pas être confondue avec la classe [VoterAnswer](#voteranswer), qui définit une réponse effectivement envoyée par un utilisateur lors d'une session de vote.
 
@@ -46,7 +46,7 @@ Boolean | state   | indique si la réponse est vrai ou fausse
 ***
 
 
-# List
+# ListBase
 
 __Abstraite__. Une série de questions.
 
@@ -64,9 +64,9 @@ String                          | creator               | le nom du créateur de
 ***
 
 
-# List (EL)
+# ListEL
 
-Hérite de [List](#list).
+Hérite de [ListBase](#list).
 
 ### Attributs
 
@@ -84,15 +84,15 @@ void                            | addQuestion              | Integer            
 ***
 
 
-## List (TVS)
+## ListTVS
 
-Hérite de [List](#list).
+Hérite de [ListBase](#list).
 
 ### Attributs
 
 Type                            | Nom                   | Description
 --------------------------------|-----------------------|------------------------------------------------
-Vector\<[Question](#question)\> | questions             | les objets question associés
+List\<[Question](#question)\>   | questions             | les objets question associés
 
 ### Fonctions
 
@@ -124,7 +124,7 @@ String            | name       | nom du document?
 ***
 
 
-# Question
+# QuestionBase
 
 __Abstraite__. Une question présente un énoncé et possède un type (parmi "Free", "Radio", "Checkbox", "Number", "OrderedList"). Elle contient également une liste de [réponses](#answer) possibles, c'est à dire qui peuvent être fausses ou non ; au moins l'une de ces réponses doit être juste. De plus, on peut définir le temps maximal alloué pour une question.
 
@@ -144,9 +144,9 @@ Integer                               | allocatedTime      | le temps maximal al
 ***
 
 
-# Question (EL)
+# QuestionEL
 
-Hérite de [Question](#question).
+Hérite de [QuestionBase](#question).
 
 ### Attributs
 
@@ -163,15 +163,15 @@ void                        | addAnswer        | Integer                     | A
 ***
 
 
-# Question (TVS)
+# QuestionTVS
 
-Hérite de [Question](#question).
+Hérite de [QuestionBase](#question).
 
 ### Attributs
 
 Type                                  | Nom                | Description
 --------------------------------------|--------------------|-----------------------------------------------------------------
-Vector\<[Answer](#answer)\>           | answers            | la liste des réponses possibles
+List\<[Answer](#answer)\>             | answers            | la liste des réponses possibles
 
 ### Fonctions
 
@@ -183,7 +183,7 @@ void                        | addAnswer        | [Answer](#answer)           | A
 ***
 
 
-# Session
+# SessionBase
 
 __Abstraite__. Cette classe regroupe les informations générales sur la session: son id, son nom, ainsi que son créateur (nom ou id d'utilisateur).
 
@@ -204,7 +204,7 @@ Boolean               | isQuestionOrderRandom | indique si l'ordre des questions
 ***
 
 
-# Session (EL)
+# SessionEL
 
 Hérite de [SessionBase](#sessionbase).
 
@@ -224,7 +224,7 @@ void                        | addList          | Integer                     | A
 ***
 
 
-# Session (TVS)
+# SessionTVS
 
 Hérite de [SessionBase](#sessionbase).
 
@@ -232,7 +232,7 @@ Hérite de [SessionBase](#sessionbase).
 
 Type                    | Nom              | Description
 ------------------------|------------------|-----------------------------------------
-Vector\<[List](#list)\> | lists            | les liste de questions utilisées
+List\<[ListTVS](#list)\>| lists            | les liste de questions utilisées
 
 ### Fonctions
 
@@ -254,7 +254,7 @@ Type              | Nom        | Description
 ------------------|------------|------------------------------------------------------------------------------------------------------------
 Integer           | questionId | l'identificateur de la question correspondante
 String            | answer     | la réponse du votant, s'il s'agit d'un texte...
-Vector\<Integer\> | answers    | la/les [réponse(s)](#answer) (sélectionnée(s) par le votant dans le cas d'une question à choix multiples)
+List\<Integer\>   | answers    | la/les [réponse(s)](#answer) (sélectionnée(s) par le votant dans le cas d'une question à choix multiples)
 
 ### Fonctions
 
