@@ -135,7 +135,6 @@ Type                                  | Nom                | Description
 Integer                               | id                 | [identificateur](#note-sur-les-identificateurs)
 String                                | title              | le titre de la question
 String                                | statement          | l'énoncé de la question
-Integer                               | type               | le type de la question
 Integer                               | allocatedTime      | le temps maximal alloué pour répondre à la question, en secondes
 
 ### Fonctions
