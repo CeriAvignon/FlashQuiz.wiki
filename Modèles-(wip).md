@@ -5,11 +5,10 @@ Les classes de données utilisées dans l'application sont présentées ici, acc
 Classe                            | Description
 ----------------------------------|-----------------------------------------------------
 [Answer](#answer)                 | une réponse à une question
-[ListBase](#list)                 | une liste des questions
+[ListBase](#listbase)             | une liste des questions
 [Media](#media)                   | un média (image, vidéo) dans l'énoncé d'une question
-[QuestionBase](#question)         | une question
-[SessionBase](#sessionbase)       | une session de vote (informations de base)
-[Session](#session-el)            | une session de vote
+[QuestionBase](#questionbase)     | une question
+[SessionBase](#sessionbase)       | une session de vote
 [VoterAnswer](#voteranswer)       | une réponse à une question d'un votant __(TVS)__
 
 ## Note sur la visibilité des attributs et des fonctions
@@ -265,16 +264,16 @@ List\<Integer\>   | answers    | la/les [réponse(s)](#answer) (sélectionnée(s
 
 La tâche principale est de faire coïncider le code avec ce qui a été présenté ci-dessus. La liste des tâches ci-dessous présente quelques détails, mais il peut en manquer (beaucoup).
 
-- [ ] passer tous les attributs listés ici en publique
-- [ ] Supprimer les accesseurs et les mutateurs de toutes les classes
-- [ ] [Answer](#answer) : Ajouter l'attribut id
+- [x] passer tous les attributs listés ici en publique
+- [x] Supprimer les accesseurs et les mutateurs de toutes les classes
+- [x] [Answer](#answer) : Ajouter l'attribut id
 - [ ] [Question](#question) : Ajouter la fonction addAnswer()
-- [ ] <strike>[Question](#question) : Ajouter les classes QuestionVoter & QuestionMaster</strike>
+- [ ] ~~[Question](#question) : Ajouter les classes QuestionVoter & QuestionMaster~~
 - [ ] [SessionBase](#sessionbase) : renommer currList en lists
 - [ ] [SessionBase](#sessionbase) : retirer l'attribut currQuestion
-- [ ] [SessionBase](#sessionbase) : déplacer l'attribut isQuestionOrderRandom de List dans SessionBase.
-- [ ] [VoterAnswer](#voteranswer) : renommer la classe UserAnswer en VoterAnswer
-- [ ] [VoterAnswer](#voteranswer) : renommer l'attribut _'userAnswer'_ en _'answer'_
+- [x] [SessionBase](#sessionbase) : déplacer l'attribut isQuestionOrderRandom de List dans SessionBase.
+- [x] [VoterAnswer](#voteranswer) : renommer la classe UserAnswer en VoterAnswer
+- [x] [VoterAnswer](#voteranswer) : renommer l'attribut _'userAnswer'_ en _'answer'_
 - [ ] [VoterAnswer](#voteranswer) : ajouter une fonction du style _'isCorrect()'_ permettant de vérifier si la réponse du votant est correcte
 - [ ] [Media](media) : à implémenter
 - [ ] implémenter les constructeurs (par défaut) pour chaque groupe
