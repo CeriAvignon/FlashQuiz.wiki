@@ -65,7 +65,7 @@ String                          | creator               | le nom du créateur de
 
 # ListEL
 
-Hérite de [ListBase](#list).
+Hérite de [ListBase](#listbase).
 
 ### Attributs
 
@@ -85,7 +85,7 @@ void                            | addQuestion              | Integer            
 
 ## ListTVS
 
-Hérite de [ListBase](#list).
+Hérite de [ListBase](#listbase).
 
 ### Attributs
 
@@ -144,7 +144,7 @@ Integer                               | allocatedTime      | le temps maximal al
 
 # QuestionEL
 
-Hérite de [QuestionBase](#question).
+Hérite de [QuestionBase](#questionbase).
 
 ### Attributs
 
@@ -160,10 +160,9 @@ void                        | addAnswer        | Integer                     | A
 
 ***
 
-
 # QuestionTVS
 
-Hérite de [QuestionBase](#question).
+Hérite de [QuestionBase](#questionbase).
 
 ### Attributs
 
