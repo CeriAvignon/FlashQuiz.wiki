@@ -10,6 +10,7 @@
 2. [Architecture Session(s)](wiki/%5BTVS%5D-Architecture-sessions)
 3. [Déroulement d'une session de vote](wiki/%5BTVS%5D-Déroulement-d'une-session-de-vote)
 4. [Explications sur les contrôleurs associés à la session de vote](wiki/%5BTVS%5D-Contrôleurs-Session)
+5. [Services fournis](wiki/%5BTVS%5D-Services)
 
 
 ## Documents du groupe Edition de Listes (EL)
