@@ -1,6 +1,6 @@
 # Welcome to the FlashQuiz wiki!
 
-[Proposition modèles](wiki/Mod%C3%A8les-(wip))
+[Liste des modèles](wiki/Mod%C3%A8les)
 
 [Proposition architecture application + tâches restantes](wiki/Proposition-packages)
 
