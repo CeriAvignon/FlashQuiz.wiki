@@ -5,7 +5,7 @@
 
 ```cpp
 src
-├─── Client.java                    // Application PC
+├─── Destop.java                    // Application PC
 ├─── Android.java                   // Application Android
 │
 ├─── controller
