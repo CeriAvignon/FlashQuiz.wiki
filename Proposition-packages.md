@@ -53,7 +53,7 @@ src
 │    ├─── UserTable.java
 │    └─── ...
 │
-├─── view                   // IG
+└─── view                   // IG
      │─── android
      └─── desktop
 ```
