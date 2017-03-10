@@ -20,8 +20,9 @@
 
 ## Documents du groupe Réseaux- Base de Données (RESBDD)
 
-1. [Récapitulatif des accesseurs BDD] (https://github.com/CeriAvignon/FlashQuiz/wiki/R%C3%A9capitulatif-des-accesseurs-BDD)
+1. [Récapitulatif des accesseurs BDD] (wiki/R%C3%A9capitulatif-des-accesseurs-BDD)
+2. [Modélisation BDD](wiki/Modelisation-de-la-base-de-donn%C3%A9e---FlashQuiz)
 
 
 ## Documents interface graphique
-1. [Besoin interface graphique] (https://github.com/CeriAvignon/FlashQuiz/wiki/Interface-Graphique)
+1. [Besoin interface graphique] (wiki/Interface-Graphique)
