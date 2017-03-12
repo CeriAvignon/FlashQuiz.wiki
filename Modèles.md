@@ -83,7 +83,7 @@ void                            | addQuestion              | Integer            
 ***
 
 
-## ListTVS
+# QuestionsList (TVS)
 
 Hérite de [ListBase](#listbase).
 
