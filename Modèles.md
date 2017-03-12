@@ -9,6 +9,7 @@ Classe                            | Description
 [Media](#media)                   | un média (image, vidéo) dans l'énoncé d'une question
 [QuestionBase](#questionbase)     | une question
 [SessionBase](#sessionbase)       | une session de vote
+[User](#user)                     | un utilisateur
 [VoterAnswer](#voteranswer)       | une réponse à une question d'un votant __(TVS)__
 
 ## Note sur la visibilité des attributs et des fonctions
@@ -240,6 +241,21 @@ void                        | addList          | [List](#list)               | A
 
 ***
 
+# User
+
+Cette classe regroupe les informations générales d'un utilisateur.
+
+### Attributs
+
+Type                  | Nom                   | Description
+----------------------|-----------------------|-----------------------------------------
+Integer               | id                    | identifiant
+String                | firstName             | le nom de la session
+String                | name                  | le nom du créateur de la session
+String                | login                 | le mdp pour accéder à la session de vote
+
+
+***
 
 # VoterAnswer
 
@@ -266,7 +282,7 @@ La tâche principale est de faire coïncider le code avec ce qui a été présen
 - [x] passer tous les attributs listés ici en publique
 - [x] Supprimer les accesseurs et les mutateurs de toutes les classes
 - [x] [Answer](#answer) : Ajouter l'attribut id
-- [ ] [Question](#question) : Ajouter la fonction addAnswer()
+- [ ] ~~[Question](#question) : Ajouter la fonction addAnswer()~~
 - [ ] ~~[Question](#question) : Ajouter les classes QuestionVoter & QuestionMaster~~
 - [ ] [SessionBase](#sessionbase) : renommer currList en lists
 - [ ] [SessionBase](#sessionbase) : retirer l'attribut currQuestion
@@ -274,7 +290,8 @@ La tâche principale est de faire coïncider le code avec ce qui a été présen
 - [x] [VoterAnswer](#voteranswer) : renommer la classe UserAnswer en VoterAnswer
 - [x] [VoterAnswer](#voteranswer) : renommer l'attribut _'userAnswer'_ en _'answer'_
 - [ ] [VoterAnswer](#voteranswer) : ajouter une fonction du style _'isCorrect()'_ permettant de vérifier si la réponse du votant est correcte
-- [ ] [Media](media) : à implémenter
 - [ ] implémenter les constructeurs (par défaut) pour chaque groupe
+- [ ] implémenter [Media](#media)
+- [ ] implémenter [User](#user)
 
 Exemple de constructeurs par défaut pour EL: pré-remplissage des champs (Titre, énoncé, 1 réponse vraie ajoutée lors de la création d'une nouvelle question, etc.)
