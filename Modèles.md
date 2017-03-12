@@ -250,9 +250,9 @@ Cette classe regroupe les informations générales d'un utilisateur.
 Type                  | Nom                   | Description
 ----------------------|-----------------------|-----------------------------------------
 Integer               | id                    | identifiant
-String                | firstName             | le nom de la session
-String                | name                  | le nom du créateur de la session
-String                | login                 | le mdp pour accéder à la session de vote
+String                | firstName             | prénom
+String                | name                  | nom
+String                | login                 | pseudo
 
 
 ***
