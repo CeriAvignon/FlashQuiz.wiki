@@ -74,13 +74,10 @@ Envoi id et supprime la session liée.
 IG	IG-08	     HUEBER	       
 lorsque click sur "ajout question" créer une vue qui affiche un bouton "ajouter à une liste" et "ajouter à  une session" qui aura d'autres vues en conséquences pour nous envoyer l'id d'une liste et la ou les questions à ajouter. 
 
-
-  Spécifités pour LE VEVE Mathieu:
-    --> IG: Il faudrait que vous prevoyiez un getter pour récupérer l'id de celui qui est connecté, que je puisse
-    le récupérer pour :
-    1. Initialiser ma session avec l'id de l'auteur (ce qui empêchera la session d'être modifiée par quiconque autre que id_author)
-
-   --> RES-BDD : Il faudrait l'implémentation d'une fonction existSessionName(String name, int[] tabid) qui va aller chercher toutes les sessions ayant le meme nom "name", et à chaque match, remplir tabid (soit l'id de la session matchée), et à la fin du parcours BDD, renvoyée tabid. Si tabid vide c'est que la session name n'existe pas.
+Spécifités pour LE VEVE Mathieu:
+--> IG: Il faudrait que vous prevoyiez un getter pour récupérer l'id de celui qui est connecté, que je puisse
+le récupérer pour : Initialiser ma session avec l'id de l'auteur (ce qui empêchera la session d'être modifiée par quiconque autre que id_author)
+--> RES-BDD : Il faudrait l'implémentation d'une fonction existSessionName(String name, int[] tabid) qui va aller chercher toutes les sessions ayant le meme nom "name", et à chaque match, remplir tabid (soit l'id de la session matchée), et à la fin du parcours BDD, renvoyée tabid. Si tabid vide c'est que la session name n'existe pas.
   
  POUR DE PLUS AMPLES INFORMATIONS, VEUILLEZ CONTACTER LE COORDINATEUR DU GROUPE LE VEVE MATHIEU.
  
