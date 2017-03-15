@@ -73,4 +73,4 @@ TABLE VoterAnswer :
 * 	INT ID_Session
 * 	INT ID_Question
 * 	INT ID_User
-*       TEXT Content_FreeAnswer
+* 	TEXT Content_FreeAnswer
