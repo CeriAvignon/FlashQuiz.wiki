@@ -15,7 +15,7 @@
 
 ## Documents du groupe Edition de Listes (EL)
 
-1. [Récapitulatif des besoins EL] (wiki/%5BEL%5D%C2%A0Recapitulatif-Besoins-EL)
+1. [Récapitulatif des besoins EL] (/wiki/[EL]%C2%A0Recapitulatif-Besoins-EL)
 
 
 ## Documents du groupe Réseaux- Base de Données (RESBDD)
