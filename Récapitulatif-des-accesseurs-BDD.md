@@ -31,3 +31,6 @@ Session getSession(int id) {}
 Récupère la session avec l'ID id.  
 Si rien n'est trouvé, lance une erreur NoEntity. 
 
+Méthodes à faire pour les autres groupes:
+Getters "byId" et modifier les getters actuels pour qu'ils retournent tous les objets de la table concernée. (pour EL)
+Getters pour obtenir la liste de tous les id d'un objet demandé. (pour IG)
