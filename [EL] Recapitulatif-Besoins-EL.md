@@ -1,7 +1,6 @@
 				                                 
 ### 				BILAN DES BESOINS Groupe Edition 
 
-
 CE DOCUMENT EST UNE TRACE ECRITE DE CE QUI A ETE CONVENU DANS NOTRE GROUPE. DES MODIFICATIONS 
 PEUVENT ETRE PREVUES MAIS LES DECISIONS RELATIVES A CELLES-CI SERONT VUES COLLECTIVEMENT.
 LA PLUPART DES ELEMENTS CI-DESSOUS ONT ETE DISCUTES AVEC CERTAINS MEMBRES REFERENTS DES AUTRES GROUPES A SAVOIR:
@@ -66,16 +65,8 @@ Uniformiser les variables
 
 --> Pour la classe Session (Le Veve Mathieu) 
 
-Informations : L'objet Session est quasiment stable. 
-Les fonctions de modifications et de suppression de session ont été réalisées en faisant des requêtes SQL, travail préalablement réalisé par les BDD.  
-
-FONCTIONS A REFAIRE et A NE PAS EXPLOITER !! 
-			 
-RESBDD	RESBDD-07    MOSHINA  Fonction: sendSession(Session)       
-envoi l'objet session à la BDD dans le cas d'un ajout.	
- 
-RESBDD	RESBDD-11    MOSHINA	  Fonction: getSessionById(int)    
-Envoi id et reception du retour de la BDD. 
+RESBDD	RESBDD-11    MOSHINA	  Fonction: getSessionById(int, Session)    
+Envoi id et une Session instanciée par défaut et reception d'une session remplie par la BDD. 
 
 RESBDD	  Fonction: deleteSessionById(int) 
 Envoi id et supprime la session liée. 
@@ -83,31 +74,13 @@ Envoi id et supprime la session liée.
 IG	IG-08	     HUEBER	       
 lorsque click sur "ajout question" créer une vue qui affiche un bouton "ajouter à une liste" et "ajouter à  une session" qui aura d'autres vues en conséquences pour nous envoyer l'id d'une liste et la ou les questions à ajouter. 
 
-TVS	TVS-03	 GAUSSEN    Voir Session		
- voir comment ils créent leurs sessions 
-
-TOUS	TOUTES   tous	       	 
-Uniformiser les variables 
 
   Spécifités pour LE VEVE Mathieu:
     --> IG: Il faudrait que vous prevoyiez un getter pour récupérer l'id de celui qui est connecté, que je puisse
     le récupérer pour :
-    1. Initialiser ma session avec l'id de l'auteur (ce qui empêchera la session d'être modifiée par quiconque autre que
-    id_author)
-    2. Envoyer un objet Session complet à la BDD, ce qui évitera d'avoir des trous.
-    
-    --> RES-BDD: J'ai préparé quelque part une fonction de recherche, liée à une vue de recherche de session (IG).
-    Cependant, il me manque une fonction de votre côté pour que vous me retourniez une session existante.
-    Je ne sais plus comment elle se nomme, mais elle ressemble globalement à ceci:
-    Session existingSession(String namesession)
-    {
-      // Ici j'appelle votre fonction tel que:
-      // nomDeVotreFonction(String namesession)  J'envoie un STRING qui est une chaine saisie par user
-      // Vous vous faîtes la recherche dans BDD via SQL de toutes les SESSIONS de nom namesession si existantes
-      // Et vous me renvoyer le Resulset dans un tableau d'objets de type Sessions (car peuvent y avoir 
-      // plusieurs SESSIONS de nom namesession)
-      return un tableau de session (ou un objet session). 
-    }
+    1. Initialiser ma session avec l'id de l'auteur (ce qui empêchera la session d'être modifiée par quiconque autre que id_author)
+
+   --> RES-BDD : Il faudrait l'implémentation d'une fonction existSessionName(String name, int[] tabid) qui va aller chercher toutes les sessions ayant le meme nom "name", et à chaque match, remplir tabid (soit l'id de la session matchée), et à la fin du parcours BDD, renvoyée tabid. Si tabid vide c'est que la session name n'existe pas.
   
  POUR DE PLUS AMPLES INFORMATIONS, VEUILLEZ CONTACTER LE COORDINATEUR DU GROUPE LE VEVE MATHIEU.
  
