@@ -3,24 +3,26 @@
 ça devrait fonctionner __exactement__ comme l'application de conception web... (Non je n'étais pas parti pour le recopier ^^)
 
 
-```cpp
+```
 src
 ├─── Destop.java                    // Application PC
 ├─── Android.java                   // Application Android
 │
 ├─── controller
-│    ├─── Edit.java                 // EL
-│    ├─── General.java              // Authentification, recherche session, stat utilisateur, sessions organisées
+│    ├─── Edit.java                  // contrôleurs EL
+│    ├─── General.java               // Authentification, recherche session, stat utilisateur, sessions organisées
 │    ├─── LocalServer.java
 │    ├─── MainController.java
 │    ├─── RemoteServer.java
-│    ├─── SessionMaster.java        // TVS
-│    ├─── SessionVoter.java         // TVS
-│    └─── UserInputInterpreter.java
+│    ├─── SessionMaster.java         // TVS
+│    ├─── SessionVoter.java          // TVS
+│    ├─── Statistics.java            // TVS
+│    ├─── UserInputInterpreter.java  // Utile pour les tests
+│    └─── ...
 │
 │
 ├─── lib
-│    ├─── display
+│    ├─── display                   // utile pour les tests
 │    │    ├─── Ansi.java            // Couleurs pour rendre les tests plus amusants :)
 │    │    └─── Console.java         // Fonctions d'affichage pour les tests
 │    │
@@ -35,27 +37,41 @@ src
 │         ├─── DB.java              // RES-BDD : connexion bdd externe (peut-être à déplacer dans lib/net?)
 │         └─── Server.java          // RES-BDD : ouverture d'un serveur
 │
-├─── model                          // Commun à EL et TVS
-│    ├─── Answer.java
-│    ├─── List.java
-│    ├─── Media.java
-│    ├─── Question.java
-│    ├─── SessionBase.java
-│    ├─── Session.java
-│    ├─── User.java
-│    ├─── UserAnswer.java
-│    │
-│    ├─── AnswerTable.java          // RES-BDD
-│    ├─── ListTable.java
-│    ├─── QuestionTable.java
-│    ├─── SessionTable.java
-│    ├─── UserAnswerTable.java
-│    ├─── UserTable.java
-│    └─── ...
+├─── model
+│    ├─── base                      // Commun à EL et TVS
+│    │    ├─── Answer.java
+│    │    ├─── ListBase.java
+│    │    ├─── Media.java
+│    │    ├─── QuestionBase.java
+│    │    ├─── SessionBase.java
+│    │    └─── User.java
+│    ├─── db                         // RES-BDD
+│    │    ├─── AnswerTable.java
+│    │    ├─── ListTable.java
+│    │    ├─── QuestionTable.java
+│    │    ├─── SessionTable.java
+│    │    ├─── UserAnswerTable.java
+│    │    ├─── UserTable.java
+│    │    └─── ...
+│    ├─── el                         // EL
+│    │    └─── ...
+│    └─── session                    // TVS
+│         ├─── Question.java
+│         ├─── QuestionList.java
+│         ├─── Session.java
+│         ├─── VoterAnswer.java
+│         └─── ...
 │
 └─── view                   // IG
+     │─── View.java         // Fonctions statiques appellant la vue appropriée en fonction de la plateforme utilisée (utile pour les contrôleurs)
      │─── android
-     └─── desktop
+     │    └─── ...
+     ├─── desktop
+     │    └─── ...
+     ├─── res
+     │    └─── ...
+     └─── settings
+          └─── ...
 ```
 
 ### Ce qu'il reste à faire par groupe (a priori):
