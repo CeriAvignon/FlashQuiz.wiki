@@ -1,14 +1,144 @@
 # Explications sur les contrôleurs associés à la session de vote
 
 ## Maj:
-- __11.03.16:__ La liste des attributs de SessionM&V a été ajouté plus bas. De plus, ces deux contrôleurs ont maintenant chacun une fonction `interpreter` qui traiteront les requêtes à la place de LocalServer et de RemoteServer, que vous n'aurez donc pas à modifier (mais dont vous pourrez utiliser les fonctions, comme `sendRequest`). Attention, l'exemple plus bas n'a pas été mis à jour (il utilise toujours les contrôleurs LocalServer et SessionServer).
-
+- __11.03.17:__ La liste des attributs de SessionM&V a été ajouté plus bas. De plus, ces deux contrôleurs ont maintenant chacun une fonction `interpreter` qui traiteront les requêtes à la place de LocalServer et de RemoteServer, que vous n'aurez donc pas à modifier (mais dont vous pourrez utiliser les fonctions, comme `sendRequest`). Attention, l'exemple plus bas n'a pas été mis à jour (il utilise toujours les contrôleurs LocalServer et SessionServer).
+- __16.03.17:__ Ajout de la liste (+- complète) des fonctions des contrôleurs.
 ---
 
 Les déroulements votant et chef de session étant complémentaires, je vous conseille de lire les deux parties SessionVoter et SessionMaster pour avoir une idée du travail à réaliser.
 
-Mais d'abord, un mot sur l'utilisation des requêtes.
+Vous trouverez plus bas une explication sur les requêtes, ainsi qu'un exemple de d'enchaînement de fonctions entre le serveur et le contrôleur.
 
+
+# SessionVoter
+
+### Attributs
+```java
+private static List<VoterAnswer> voterAnswers;
+private static List list;
+private static Integer currQuestionId;
+```
+
+### Fonctions
+
+- [ ] __initialize__*(String name, QuestionList list)*
+
+> Initialise les principaux attributs de la session côté votant.
+> Affiche une vue en attendant le numéro de la première question.
+
+- [ ] __startQuestion__*(Integer questionId)*
+
+> Démarre la question avec l'identifiant indiqué.  
+> Démarre le timer si la question n'accorde qu'un temps limité.  
+> Appelle la vue correspondant au type de question.  
+> Appelée par requête par SessionMaster (donc entrée à ajouter dans interpreter).
+
+- [ ] __sendAnswer__*(Answer answer)*
+
+> Envoie une réponse à la question courante à SessionMaster (en appelant l'action setVoterAnswer).  
+> Affiche une vue en attendant la fin de la question.
+
+- [ ] __endQuestion__*()*
+
+> Met fin à la question. Arrête le timer s'il n'est pas déjà arrêté.  
+> Affiche le résultat pour le votant (réponse correcte ou non).  
+> Peut être appelée par SessionMaster (donc entrée à ajouter dans interpreter).
+
+- [ ] __endSession__*()*
+
+> Affiche les statistiques finales du votant (pour l'ensemble des questions).  
+> La vue doit afficher un bouton pour quitter la session.  
+> Sauvegarder les réponses de l'utilisateur, et le résultat total de la session dans la bdd locale?
+
+
+Lors de la connexion à la session, on peut recevoir un objet QuestionList, contenant la liste des questions. On ajoute donc une entrée dans la fonction `interpreter` de SessionVoter:
+```java
+case "setList":
+	// interprète l'objet reçu en tant que 'List'
+	list = (QuestionList) object;
+	break;
+```
+
+C'est à SessionMaster d'envoyer la requête 'setList' au moment qui lui semble le plus opportun (lors de la connexion à la session par exemple).
+
+Pour envoyer une réponse à une question, on pourrait ajouter dans l'interpreteur de UserInputInterpreter:
+```java
+case "sendVoterAnswer":
+	RemoteServer.sendRequest("setVoterAnswer", voterAnswer);
+	break;
+```
+L'objet voterAnswer ayant été créé et rempli (par la vue ou par une fonction du contrôleur).
+
+
+
+
+# SessionMaster
+
+### Attributs
+
+```java
+private static Session session;
+private static ListVotersAnswers votersAnswers; // liste des réponses de tous les votants pour toutes les questions
+private static QuestionList list;
+private static Boolean isQuestionOrderRandom;
+private List<Integer> questionsUnvoted;
+private String name; // nom de la session
+private String password; // mot de passe pour accèder à la session
+private static Integer currQuestionId;
+```
+
+### Actions
+
+- [ ] __initialize__*(String name, String password, Integer[] listsIds, Boolean questionOrderIsRandom)*
+
+> Définit les principaux attributs de la session.  
+> Récupère les questions associées aux listes de questions dont on a reçu les ids.  
+> Met les questions dans le désordre si questionOrderIsRandom est à vrai.  
+> Démarre le serveur et attend la connexion de participants (clients).
+
+- [ ] __start__*()*
+
+> Le serveur n'accepte plus de nouvelle connexion.  
+> Débute la première question.
+
+- [ ] __startNextQuestion__*()*
+
+> Envoie la prochaine question aux participants et démarre le timer (si la question a un temps limité).  
+> Affiche l'énoncé de la question.
+
+- [ ] __setVoterAnswer__*(Integer userId, VoterAnswer answer)*
+
+> Récupère la réponse d'un utilisateur pour la question courante.  
+> (Met à jour la liste des votants ayant répondu?)  
+> Si tous les votants ont répondu, appelle __endQuestion()__.  
+> Appelée par requête par SessionVoter (donc entrée à ajouter dans interpreter).
+
+- [ ] __forceEndQuestion__*()*
+
+> Force la fin de la question courante.  
+> Envoie le signal de fin de question à tous les participants (qui n'ont pas encore envoyé leur réponse?).  
+> Appelle __endQuestion()__.
+
+- [ ] __endQuestion__*()*
+
+> Affiche les statistiques générales de la question (après avoir évalué les réponses des votants, donc).  
+> (% de bonnes réponses ou % de chaque réponse pour QCM)  
+> Si toutes les questions ont été passées, affiche un bouton du style "clore la session" (indiquer à la vue de le faire).
+
+- [ ] __endSession__*()*
+
+> Envoie tous les résultats à la BDD.  
+> Affiche les statistiques générales de la session (pour tous les votants).
+
+
+Pour envoyer une requête à tous les votants connectés, il faut utiliser:
+```java
+LocalServer.sendRequestToAll(String, Object);
+```
+
+Une particularité de la fonction `interpreter` de LocalServer est qu'elle reçoit en paramètre supplémentaire un objet ClientHandler. Il représente l'utilisateur qui a envoyé la requête, et permet de lui renvoyer des requêtes. Cet object ClientHandler doit donc être envoyé à toutes les fonctions par la suite (comme dans l'[exemple](#localserver) plus haut).
+
+---
 
 # Requêtes
 
@@ -104,55 +234,6 @@ public static void printReceived(String s) {
 ```
 
 Ce qu'il faut bien remarquer, c'est que les requêtes traitées par les fonctions `interpreter` de LocalServer et RemoteServer peuvent appeler des fonctions d'autres contrôleurs. Donc, lorsque vous recevez une requête ayant à voir avec la session de vote, vous pouvez mettre la fonction qui la traite dans les contrôleurs appropriés, comme SessionMaster ou SessionVoter (mais l'entrée associée reste dans `interpreter`).
-
-
-# SessionVoter
-
-__Attributs:__
-```java
-private static java.util.List<VoterAnswer> voterAnswers;
-private static List list;
-private static Integer currQuestionId;
-```
-
-Lors de la connexion à la session, on peut recevoir un objet Session, contenant la liste des questions. On ajoute donc une entrée dans la fonction `interpreter` de SessionVoter:
-```java
-case "setList":
-	// interprète l'objet reçu en tant que 'List'
-	list = (model.sessionvoting.List) object;
-	break;
-```
-
-C'est à SessionMaster d'envoyer la requête 'setList' au moment qui lui semble le plus opportun (lors de la connexion à la session par exemple).
-
-Pour envoyer une réponse à une question, on pourrait ajouter dans l'interpreteur de UserInputInterpreter:
-```java
-case "sendVoterAnswer":
-	RemoteServer.sendRequest("setVoterAnswer", voterAnswer);
-	break;
-```
-L'objet voterAnswer ayant été créé et rempli.
-
-# SessionMaster
-
-__Attributs:__
-```java
-private static Session session;
-private static ListVoterAnswers votersAnswers; // liste des réponses de tous les votants pour toutes les questions
-private static model.sessionvoting.List list;
-private static Boolean isQuestionOrderRandom;
-private java.util.List<Integer> questionsUnvoted;
-private String name; // nom de la session
-private String password; // mot de passe pour accèder à la session
-private static Integer currQuestionId;
-```
-
-Pour envoyer une requête à tous les votants connectés, il faut utiliser:
-```java
-LocalServer.sendRequestToAll(String, Object);
-```
-
-Une particularité de la fonction `interpreter` de LocalServer est qu'elle reçoit en paramètre supplémentaire un objet ClientHandler. Il représente l'utilisateur qui a envoyé la requête, et permet de lui renvoyer des requêtes. Cet object ClientHandler doit donc être envoyé à toutes les fonctions par la suite (comme dans l'[exemple](#localserver) plus haut).
 
 ---
 
