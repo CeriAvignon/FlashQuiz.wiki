@@ -259,13 +259,12 @@ String                | login                 | pseudo
 
 # VoterAnswer
 
-La réponse d'un votant à une question lors d'une session.
+La réponse d'un votant à une question lors d'une session. Seul un des deux attributs doit être rempli.
 
 ### Attributs
 
 Type              | Nom        | Description
 ------------------|------------|------------------------------------------------------------------------------------------------------------
-Integer           | questionId | l'identificateur de la question correspondante
 String            | answer     | la réponse du votant, s'il s'agit d'un texte...
 List\<Integer\>   | answers    | la/les [réponse(s)](#answer) (sélectionnée(s) par le votant dans le cas d'une question à choix multiples)
 
@@ -293,5 +292,6 @@ La tâche principale est de faire coïncider le code avec ce qui a été présen
 - [ ] implémenter les constructeurs (par défaut) pour chaque groupe
 - [ ] implémenter [Media](#media)
 - [ ] implémenter [User](#user)
+- [ ] supprimer l'attribut questionId de VoterAnswer
 
 Exemple de constructeurs par défaut pour EL: pré-remplissage des champs (Titre, énoncé, 1 réponse vraie ajoutée lors de la création d'une nouvelle question, etc.)
