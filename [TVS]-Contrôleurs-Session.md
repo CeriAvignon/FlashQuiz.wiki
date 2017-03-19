@@ -14,8 +14,9 @@ Vous trouverez plus bas une explication sur les requêtes, ainsi qu'un exemple d
 
 ### Attributs
 ```java
-private static List<VoterAnswer> voterAnswers;
-private static List list;
+private static List<List<VoterAnswer>> voterAnswers; // la liste des listes de réponses du votant aux questions, rangées par liste puis par questions
+private static List<QuestionList> lists; // liste des listes de questions
+private static Integer currListId;
 private static Integer currQuestionId;
 ```
 
@@ -26,7 +27,7 @@ private static Integer currQuestionId;
 > Initialise les principaux attributs de la session côté votant.
 > Affiche une vue en attendant le numéro de la première question.
 
-- [ ] __startQuestion__*(Integer questionId)*
+- [ ] __startQuestion__*(Integer listId, Integer questionId)*
 
 > Démarre la question avec l'identifiant indiqué.  
 > Démarre le timer si la question n'accorde qu'un temps limité.  
@@ -77,13 +78,15 @@ L'objet voterAnswer ayant été créé et rempli (par la vue ou par une fonction
 ### Attributs
 
 ```java
-private static Session session;
-private static ListVotersAnswers votersAnswers; // liste des réponses de tous les votants pour toutes les questions
-private static QuestionList list;
-private static Boolean isQuestionOrderRandom;
-private List<Integer> questionsUnvoted;
-private String name; // nom de la session
-private String password; // mot de passe pour accèder à la session
+private static String name; // nom de la session
+private static String password; // mot de passe pour accéder à la session
+private static List<QuestionList> lists; // liste des listes de questions
+private static Boolean questionOrderIsRandom;
+
+private static List<VotersAnswersList> votersAnswers; // liste des réponses de tous les votants pour toutes les questions d'une liste
+
+private static List<Integer> questionsUnvoted; // liste des index des questions de la liste courante encore non votées
+private static Integer currListId;
 private static Integer currQuestionId;
 ```
 
