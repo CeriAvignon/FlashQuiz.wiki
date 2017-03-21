@@ -14,7 +14,7 @@ Vous trouverez plus bas une explication sur les requêtes, ainsi qu'un exemple d
 
 ### Attributs
 ```java
-private static List<List<VoterAnswer>> voterAnswers; // la liste des listes de réponses du votant aux questions, rangées par liste puis par questions
+private static Map<Integer,Map<Integer,VoterAnswer>> voterAnswers; // la liste des listes de réponses du votant aux questions, rangées par liste puis par questions
 private static List<QuestionList> lists; // liste des listes de questions
 private static Integer currListId;
 private static Integer currQuestionId;
