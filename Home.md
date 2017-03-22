@@ -18,6 +18,7 @@
 
 1. [Récapitulatif des besoins](wiki/[EL]%C2%A0Recapitulatif-Besoins-EL)
 2. [Services Fournis](wiki/[EL]-Services-Fournis)
+3. [merge restant](wiki/merge-restant)
 
 
 ## Documents du groupe Réseaux- Base de Données (RESBDD)
