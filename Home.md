@@ -4,6 +4,8 @@
 
 [Proposition architecture application](wiki/Proposition-packages)
 
+[Commandes Git](wiki/Commandes-Git)
+
 ## Documents du groupe Traitement des Votes et Statistiques (TVS)
 
 1. ~~[Liste des classes](wiki/%5BTVS%5D-Liste-des-classes)~~
