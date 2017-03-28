@@ -9,11 +9,12 @@
 ## Documents du groupe Traitement des Votes et Statistiques (TVS)
 
 1. ~~[Liste des classes](wiki/%5BTVS%5D-Liste-des-classes)~~
-2. [Architecture Session(s)](wiki/%5BTVS%5D-Architecture-sessions)
+2. ~~[Architecture Session(s)](wiki/%5BTVS%5D-Architecture-sessions)~~
 3. [Déroulement d'une session de vote](wiki/%5BTVS%5D-Déroulement-d'une-session-de-vote)
 4. [Contrôleurs `SessionMaster` & `SessionVoter`](wiki/%5BTVS%5D-Contrôleurs-Session)
 5. [Services fournis](wiki/%5BTVS%5D-Services)
 6. [Besoins](wiki/%5BTVS%5D-Besoins)
+7. [VoterAnswerList](wiki/%5BTVS%5D-VoterAnswerList)
 
 
 ## Documents du groupe Edition de Listes (EL)
