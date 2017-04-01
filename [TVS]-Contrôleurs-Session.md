@@ -22,13 +22,13 @@ private static Integer currQuestionId;
 
 ### Fonctions
 
-- [ ] __initialize__*(<List>QuestionList lists)*
+- [ ] __initialize__*(List<QuestionList> lists)*
 
 > Initialise les principaux attributs de la session côté votant.  
 > Affiche une vue en attendant le numéro de la première question.  
 > Appelé par requête par SessionMaster (donc entrée à ajouter dans interpreter).
 
-- [ ] __startQuestion__*(Integer listId, Integer questionId)*
+- [ ] __startQuestion__*(int[] listIdAndQuestionId)*
 
 > Démarre la question avec l'identifiant indiqué.  
 > Démarre le timer si la question n'accorde qu'un temps limité.  
