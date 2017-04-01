@@ -14,7 +14,7 @@ Vous trouverez plus bas une explication sur les requêtes, ainsi qu'un exemple d
 
 ### Attributs
 ```java
-private static Map<Integer,Map<Integer,VoterAnswer>> voterAnswers; // la liste des listes de réponses du votant aux questions, rangées par liste puis par questions
+private static VoterAnswerList voterAnswers; // la liste des réponses du votant aux questions
 private static List<QuestionList> lists; // liste des listes de questions
 private static Integer currListId;
 private static Integer currQuestionId;
@@ -22,10 +22,11 @@ private static Integer currQuestionId;
 
 ### Fonctions
 
-- [ ] __initialize__*(String name, QuestionList list)*
+- [ ] __initialize__*(<List>QuestionList lists)*
 
-> Initialise les principaux attributs de la session côté votant.
-> Affiche une vue en attendant le numéro de la première question.
+> Initialise les principaux attributs de la session côté votant.  
+> Affiche une vue en attendant le numéro de la première question.  
+> Appelé par requête par SessionMaster (donc entrée à ajouter dans interpreter).
 
 - [ ] __startQuestion__*(Integer listId, Integer questionId)*
 
@@ -34,9 +35,9 @@ private static Integer currQuestionId;
 > Appelle la vue correspondant au type de question.  
 > Appelée par requête par SessionMaster (donc entrée à ajouter dans interpreter).
 
-- [ ] __sendAnswer__*(Answer answer)*
+- [ ] __sendVoterAnswer__*(VoterAnswer  voterAnswer)*
 
-> Envoie une réponse à la question courante à SessionMaster (en appelant l'action setVoterAnswer).  
+> Envoie une réponse à la question courante à SessionMaster (en appelant l'action `setVoterAnswer`).  
 > Affiche une vue en attendant la fin de la question.
 
 - [ ] __endQuestion__*()*
@@ -52,24 +53,39 @@ private static Integer currQuestionId;
 > Sauvegarder les réponses de l'utilisateur, et le résultat total de la session dans la bdd locale?
 
 
-Lors de la connexion à la session, on peut recevoir un objet QuestionList, contenant la liste des questions. On ajoute donc une entrée dans la fonction `interpreter` de SessionVoter:
+### Exemple pour `initialize` :
+
+Dans `interpreter` :
+
 ```java
-case "setList":
-	// interprète l'objet reçu en tant que 'List'
-	list = (QuestionList) object;
+case "initialize":
+	initialize((<List>QuestionList) object); // interprète l'objet reçu en tant que 'List'
 	break;
 ```
 
-C'est à SessionMaster d'envoyer la requête 'setList' au moment qui lui semble le plus opportun (lors de la connexion à la session par exemple).
+```java
+public static void initialize(<List>QuestionList lists)
+{
+	this.lists = lists;
+	// appeller la vue "attente début session"
+}
+```
 
-Pour envoyer une réponse à une question, on pourrait ajouter dans l'interpreteur de UserInputInterpreter:
+Pour appeler la fonction sendVoterAnswer, on pourrait ajouter dans l'interpreteur de UserInputInterpreter:
 ```java
 case "sendVoterAnswer":
-	RemoteServer.sendRequest("setVoterAnswer", voterAnswer);
+	SessionVoter.sendVoterAnswer(voterAnswer); // voterAnswer préalablement rempli
 	break;
 ```
-L'objet voterAnswer ayant été créé et rempli (par la vue ou par une fonction du contrôleur).
+La fonction sendVoterAnswer ne serait rien de moins que :
 
+```java
+public static sendVoterAnswer(VoterAnswer voterAnswer)
+{
+	RemoteServer.sendRequest("setVoterAnswer", voterAnswer);
+	// Appel de la vue d'attente de la fin de question
+}
+```
 
 
 
@@ -83,7 +99,7 @@ private static String password; // mot de passe pour accéder à la session
 private static List<QuestionList> lists; // liste des listes de questions
 private static Boolean questionOrderIsRandom;
 
-private static List<VotersAnswersList> votersAnswers; // liste des réponses de tous les votants pour toutes les questions d'une liste
+private static VotersAnswersList votersAnswers; // liste des réponses de tous les votants (pour toutes les questions de toutes les listes)
 
 private static List<Integer> questionsUnvoted; // liste des index des questions de la liste courante encore non votées
 private static Integer currListId;
@@ -109,10 +125,11 @@ private static Integer currQuestionId;
 > Envoie la prochaine question aux participants et démarre le timer (si la question a un temps limité).  
 > Affiche l'énoncé de la question.
 
-- [ ] __setVoterAnswer__*(Integer userId, VoterAnswer answer)*
+- [ ] __setVoterAnswer__*(ClientHandler client, VoterAnswer answer)*
 
+> Attention! Problème : en l'état, on ne peut accéder à l'id de l'utilisateur ayant envoyé la requête (`client`), or on en a besoin pour sauvegarder sa réponse. Je vais faire quelques modifs.  
 > Récupère la réponse d'un utilisateur pour la question courante.  
-> (Met à jour la liste des votants ayant répondu?)  
+> ((vue) Met à jour la liste des votants ayant répondu?)  
 > Si tous les votants ont répondu, appelle __endQuestion()__.  
 > Appelée par requête par SessionVoter (donc entrée à ajouter dans interpreter).
 
@@ -139,7 +156,7 @@ Pour envoyer une requête à tous les votants connectés, il faut utiliser:
 LocalServer.sendRequestToAll(String, Object);
 ```
 
-Une particularité de la fonction `interpreter` de LocalServer est qu'elle reçoit en paramètre supplémentaire un objet ClientHandler. Il représente l'utilisateur qui a envoyé la requête, et permet de lui renvoyer des requêtes. Cet object ClientHandler doit donc être envoyé à toutes les fonctions par la suite (comme dans l'[exemple](#localserver) plus haut).
+Une particularité de la fonction `interpreter` de LocalServer est qu'elle reçoit en paramètre supplémentaire un objet ClientHandler. Il représente l'utilisateur qui a envoyé la requête, et permet de lui renvoyer des requêtes. Cet object ClientHandler doit donc être envoyé à toutes les fonctions par la suite (comme dans l'[exemple](#localserver) plus bas).
 
 ---
 
