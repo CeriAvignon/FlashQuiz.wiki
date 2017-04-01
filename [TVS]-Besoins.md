@@ -11,12 +11,14 @@ public abstract class View
 
 	public static void login() {
 		switch(platform) {
-			case platform.android:
+			case Platform.android:
 				Login login = new view.android.Login();
 				break;
-			case platform.desktop:
+			case Platform.desktop:
 				Login login = new view.desktop.Login();
 				break;
+			default:
+				// erreur
 		}
 	}
 
