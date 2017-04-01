@@ -6,7 +6,8 @@
 ```java
 public abstract class View 
 {
-	public enum platform = {android, desktop};
+	public enum Platform = {android, desktop};
+	public Platform platform;
 
 	public static void login() {
 		switch(platform) {
