@@ -16,10 +16,6 @@ Classe                            | Description
 
 Tous les attributs et toutes les méthodes listées ci-dessous sont considérés comme __publiques__. Ce document présente les modèles utilisés dans l'application (plus précisément dans la partie _contrôleur_), et n'a pas vocation à détailler le fonctionnement interne des classes.
 
-### Note sur les identificateurs
-
-Les identificateurs correspondent à ceux dans la base de données ou aux fichiers enregistrés en local.
-
 
 ***
 
@@ -36,7 +32,7 @@ La classe __Answer__ ne doit pas être confondue avec la classe [VoterAnswer](#v
 
 Type    | Nom     | Description
 --------|---------|--------------------------------------------------------------
-Integer | id      | [identificateur](#note-sur-les-identificateurs) de la réponse
+Integer | id      | identificateur de la réponse
 String  | content | la réponse
 Boolean | state   | indique si la réponse est vrai ou fausse
 
@@ -54,7 +50,7 @@ __Abstraite__. Une série de questions.
 
 Type                            | Nom                   | Description
 --------------------------------|-----------------------|------------------------------------------------
-Integer                         | id                    | [identificateur](#note-sur-les-identificateurs)
+Integer                         | id                    | identificateur
 String                          | name                  | le nom de la série
 String                          | creator               | le nom du créateur de la série (pour l'instant)
 
@@ -98,7 +94,7 @@ List\<[Question](#question)\>   | questions             | les objets question as
 
 Retourne                        | Nom                      | Paramètres                      | Description
 --------------------------------|--------------------------|---------------------------------|------------
-                                | List                     | String name, String creatorName, Int[] questionsId | Constructeur 
+.                               | List                     | String name, String creatorName, Int[] questionsId | Constructeur 
 void                            | addQuestion              | [Question](#question)           |
 
 
@@ -132,7 +128,7 @@ __Abstraite__. Une question présente un énoncé et possède un type (parmi "Fr
 
 Type                                  | Nom                | Description
 --------------------------------------|--------------------|-----------------------------------------------------------------
-Integer                               | id                 | [identificateur](#note-sur-les-identificateurs)
+Integer                               | id                 | identificateur
 Integer                               | type               | le type de la question
 String                                | statement          | l'énoncé de la question
 Integer                               | allocatedTime      | le temps maximal alloué pour répondre à la question, en secondes
@@ -173,10 +169,11 @@ List\<[Answer](#answer)\>             | answers            | la liste des répon
 
 ### Fonctions
 
-Retourne                    | Nom              | Paramètres                  | Description
-----------------------------|------------------|-----------------------------|---------------------------------------
-                            | Question         | ..., Int[] answersId        | Constructeur 
-void                        | addAnswer        | [Answer](#answer)           | Ajoute une nouvelle réponse
+Retourne                | Nom                  | Paramètres                 | Description
+------------------------|----------------------|----------------------------|---------------------------------------
+.                       | Question             | ..., Int[] answersId       | Constructeur 
+void                    | addAnswer            | [Answer](#answer)          | Ajoute une nouvelle réponse
+bool                    | isVoterAnswerCorrect | [VoterAnswer](voterAnswer] | Renvoie vrai si la réponse est correcte, faux sinon
 
 ***
 
@@ -265,11 +262,14 @@ La réponse d'un votant à une question lors d'une session. Seul un des deux att
 
 Type              | Nom        | Description
 ------------------|------------|------------------------------------------------------------------------------------------------------------
-String            | answer     | la réponse du votant, s'il s'agit d'un texte...
-List\<Integer\>   | answers    | la/les [réponse(s)](#answer) (sélectionnée(s) par le votant dans le cas d'une question à choix multiples)
+String            | content     | la réponse du votant, s'il s'agit d'un texte...
+List\<Integer\>   | answersId   | la/les [réponse(s)](#answer) (sélectionnée(s) par le votant dans le cas d'une question à choix (radio ou checkbox)
 
 ### Fonctions
-
+Retourne           | Nom          | Paramètres                  | Description
+-------------------|--------------|-----------------------------|------------------------------
+.                  | Answer       | String content              | Constructeur
+.                  | Answer       | List\<Integer\> answersId     | Constructeur
 
 ***
 
@@ -283,15 +283,14 @@ La tâche principale est de faire coïncider le code avec ce qui a été présen
 - [x] [Answer](#answer) : Ajouter l'attribut id
 - [ ] ~~[Question](#question) : Ajouter la fonction addAnswer()~~
 - [ ] ~~[Question](#question) : Ajouter les classes QuestionVoter & QuestionMaster~~
-- [ ] [SessionBase](#sessionbase) : renommer currList en lists
-- [ ] [SessionBase](#sessionbase) : retirer l'attribut currQuestion
+- [ ] ~~[SessionBase](#sessionbase) : renommer currList en lists~~
+- [ ] ~~[SessionBase](#sessionbase) : retirer l'attribut currQuestion~~
 - [x] [SessionBase](#sessionbase) : déplacer l'attribut isQuestionOrderRandom de List dans SessionBase.
 - [x] [VoterAnswer](#voteranswer) : renommer la classe UserAnswer en VoterAnswer
 - [x] [VoterAnswer](#voteranswer) : renommer l'attribut _'userAnswer'_ en _'answer'_
-- [ ] [VoterAnswer](#voteranswer) : ajouter une fonction du style _'isCorrect()'_ permettant de vérifier si la réponse du votant est correcte
 - [ ] implémenter les constructeurs (par défaut) pour chaque groupe
 - [ ] implémenter [Media](#media)
-- [ ] implémenter [User](#user)
-- [ ] supprimer l'attribut questionId de VoterAnswer
+- [x] implémenter [User](#user)
+- [x] supprimer l'attribut questionId de VoterAnswer
 
 Exemple de constructeurs par défaut pour EL: pré-remplissage des champs (Titre, énoncé, 1 réponse vraie ajoutée lors de la création d'une nouvelle question, etc.)
