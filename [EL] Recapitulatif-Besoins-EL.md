@@ -48,8 +48,9 @@ lorsque click sur "ajout question" créer une vue qui affiche un bouton "ajouter
 	Spécifités pour DEMOGUE BRUNO: 	 
 	--> getQuestionByIdList(int) : envoi id d'une liste, et attend la liste des questions qui y correspondent. 
 	--> modifList(List)	: update sur les deux tables de l'objet List 
-	--> deleteSessionList(int): supprime les liens listes-session. 
-	--> deleteQUestionList(int): supprime les liens listes-question 
+
+	--> deleteSessionList(int): supprime les liens listes-session. // ajouter cette fonctionalite a deletelist
+	--> deleteQUestionList(int): supprime les liens listes-question //present dans deletelist
 	--> deleteList(int): supprime la liste par son id 
 
 
