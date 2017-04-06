@@ -8,11 +8,12 @@
 
 ## Documents du groupe Traitement des Votes et Statistiques (TVS)
 
-1. [Déroulement d'une session de vote](wiki/%5BTVS%5D-Déroulement-d'une-session-de-vote)
-2. [Contrôleurs `SessionMaster` & `SessionVoter`](wiki/%5BTVS%5D-Contrôleurs-Session)
+1. [Modèles](wiki/%5BTVS%5D-Modèles)
+2. [Besoins](wiki/%5BTVS%5D-Besoins)
 3. [Services fournis](wiki/%5BTVS%5D-Services)
-4. [Besoins](wiki/%5BTVS%5D-Besoins)
-5. [VoterAnswerList](wiki/%5BTVS%5D-VoterAnswerList)
+4. [Déroulement d'une session de vote](wiki/%5BTVS%5D-Déroulement-d'une-session-de-vote)
+5. [Contrôleurs `SessionMaster` & `SessionVoter`](wiki/%5BTVS%5D-Contrôleurs-Session)
+6. [VoterAnswerList](wiki/%5BTVS%5D-VoterAnswerList)
 
 
 ## Documents du groupe Edition de Listes (EL)
