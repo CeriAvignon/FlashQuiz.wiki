@@ -5,10 +5,10 @@ Les classes de données utilisées dans l'application sont présentées par pack
 Modifiez ces documents à votre guise et faîtes remonter les problèmes si vous en rencontrez. Tout ce qui est indiqué ici est discutable!
 
 
-Package                                   | Description
-------------------------------------------|--------------------------
-[`model.base`](wiki/Modèles-de-base)      | Classes de base
-[`model.session`](wiki/%5BTVS%5D-Modèles) | Classes du groupe __TVS__
+Package                              | Description
+-------------------------------------|--------------------------
+[`model.base`](Modèles-de-base)      | Classes de base
+[`model.session`](%5BTVS%5D-Modèles) | Classes du groupe __TVS__
 
 
 ---
