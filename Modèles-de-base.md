@@ -2,12 +2,12 @@
 
 Classe                            | Description
 ----------------------------------|----------------------------------------
-[Answer](#baseanswer)             | une réponse à une question
-[ListBase](#baselistbase)         | (__abstraite__) une liste des questions
-[Media](#basemedia)               | un média (image, vidéo)
-[QuestionBase](#basequestionbase) | (__abstraite__) une question
-[SessionBase](#basesessionbase)   | (__abstraite__) une session de vote
-[User](#baseuser)                 | un utilisateur
+[Answer](#answer)             | une réponse à une question
+[ListBase](#listbase)         | (__abstraite__) une liste des questions
+[Media](#media)               | un média (image, vidéo)
+[QuestionBase](#questionbase) | (__abstraite__) une question
+[SessionBase](#sessionbase)   | (__abstraite__) une session de vote
+[User](#user)                 | un utilisateur
 
 
 ---
@@ -17,9 +17,9 @@ Classe                            | Description
 
 Une réponse est définie par le créateur de la série de questions. Elle correspond soit à la bonne réponse à une question, soit à une ou plusieurs bonnes réponses proposées dans le cas d'une question à choix multiples.
 
-La classe __Answer__ est utilisée dans la classe [session.Question](wiki/%5BTVS%5D-Modèles#question), qui contient une liste de réponses (`List<Answer>`).
+La classe __Answer__ est utilisée dans la classe [session.Question]([TVS]-Modèles#question), qui contient une liste de réponses (`List<Answer>`).
 
-La classe __Answer__ ne doit pas être confondue avec la classe [session.VoterAnswer](wiki/%5BTVS%5D-Modèles#sessionvoteranswer), qui définit une réponse effectivement envoyée par un utilisateur lors d'une session de vote.
+La classe __Answer__ ne doit pas être confondue avec la classe [session.VoterAnswer]([TVS]-Modèles#sessionvoteranswer), qui définit une réponse effectivement envoyée par un utilisateur lors d'une session de vote.
 
 ### Attributs
 
