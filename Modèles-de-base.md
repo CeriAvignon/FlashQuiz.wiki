@@ -19,7 +19,7 @@ Une réponse est définie par le créateur de la série de questions. Elle corre
 
 La classe __Answer__ est utilisée dans la classe [session.Question]([TVS]-Modèles#question), qui contient une liste de réponses (`List<Answer>`).
 
-La classe __Answer__ ne doit pas être confondue avec la classe [session.VoterAnswer]([TVS]-Modèles#sessionvoteranswer), qui définit une réponse effectivement envoyée par un utilisateur lors d'une session de vote.
+La classe __Answer__ ne doit pas être confondue avec la classe [session.VoterAnswer]([TVS]-Modèles#voteranswer), qui définit une réponse effectivement envoyée par un utilisateur lors d'une session de vote.
 
 ### Attributs
 
