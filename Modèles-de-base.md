@@ -56,7 +56,6 @@ String | creator | le nom du créateur de la série
 
 Retourne | Nom      | Paramètres | Description
 ---------|----------|------------|-------------
-.        | ListBase |            | Constructeur
 
 
 ---
@@ -103,7 +102,6 @@ int    | allocatedTime | le temps maximal alloué pour répondre à la question,
 
 Retourne | Nom          | Paramètres | Description
 ---------|--------------|------------|-------------
-.        | QuestionBase |            | Constructeur
 
 
 ---
@@ -128,7 +126,6 @@ bool   | isQuestionOrderRandom | indique si l'ordre des questions est aléatoire
 
 Retourne | Nom         | Paramètres | Description
 ---------|-------------|------------|-------------
-.        | SessionBase |            | Constructeur
 
 
 ---
